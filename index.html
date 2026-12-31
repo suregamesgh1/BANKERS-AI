@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BANKERS AI - Daily Prediction</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#0f0026;color:#fff;padding-bottom:100px;overflow-x:hidden}
+header{padding:16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:900}.logo span{color:#00ff88}
+h1{font-size:34px;margin:8px 16px}h2{font-size:28px;margin:24px 16px 12px}
+.sub{margin:0 16px 14px;opacity:.8;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.card{background:#fff;color:#111;border-radius:12px;padding:14px 10px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:64px}
+.card small{display:block;font-weight:400;font-size:11px;color:#666}
+.vipTag{background:#ff0040;color:#fff;font-size:10px;padding:3px 7px;border-radius:20px}
+.tabs{display:flex;gap:10px;padding:0 16px;margin-top:12px}
+.tab{flex:1;text-align:center;padding:12px;background:#2a0066;border-radius:20px;cursor:pointer;font-weight:800}
+.tab.active{background:#00ff88;color:#000}
+.games{padding:14px 16px;display:none}.games.active{display:block}
+.ticket{background:#fff;color:#111;border-radius:14px;padding:14px;margin-bottom:16px;border-top:6px solid #00ff88}
+.match{background:#f7f7f7;border-radius:10px;padding:12px;margin-bottom:8px}
+.top{display:flex;justify-content:space-between;font-size:12px;color:#666}
+.teams{font-weight:900;font-size:16px;margin:4px 0}
+.pick{font-size:13px;margin-top:4px}
+.oddBox{background:#FFF8DC;border:1px solid #FFD700;border-radius:8px;padding:7px;font-size:13px;margin-top:6px;font-weight:900;display:inline-block}
+.totalBox{background:#FFD700;color:#000;border-radius:10px;padding:14px;margin-top:12px;text-align:center}
+.totalBox b{font-size:28px}
+.codeBox{background:#111;color:#00ff88;border-radius:10px;padding:16px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px}
+.codeBox button{background:#00ff88;border:none;padding:12px 16px;border-radius:8px;font-weight:900;font-size:14px}
+.lockedBox{background:#fff3cd;border:1px solid #ffaa00;border-radius:12px;padding:20px;margin-top:8px;color:#111;text-align:center}
+.footer{text-align:center;font-size:12px;opacity:.7;padding:20px;line-height:1.6}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;margin-bottom:10px;font-size:15px}
+.btn{background:#00ff88;color:#000;border:none;padding:14px;border-radius:20px;font-weight:900;width:100%;cursor:pointer;margin-top:6px}
+.btnGold{background:#FFD700;color:#000}.btnWhite{background:#fff;color:#111}
+.modal{position:fixed;inset:0;background:#0f0026;overflow-y:auto;display:none;padding-bottom:40px;z-index:99}
+.payBox{background:#fff;color:#111;border-radius:14px;padding:16px;margin:12px 16px}
+.priceCard{border:2px solid #eee;border-radius:14px;padding:16px;margin-bottom:12px}
+.priceCard.hot{border-color:#FFD700;background:#fffbe6}
+.price{font-size:30px;font-weight:900}
+.waFloat{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:30px;font-weight:900;text-decoration:none;z-index:100}
+.announce{margin:0 16px;background:#1e0047;padding:10px;border-radius:10px;font-size:13px;display:none}
+</style>
+</head>
+<body>
+<header><div class="logo">BANKERS<span>CODE</span></div><div style="font-size:12px;background:#00ff88;color:#000;padding:6px 10px;border-radius:20px;font-weight:800">● LIVE</div></header>
+<p class="sub">Daily Prediction • Today & Tomorrow • Combined Ticket - One Code - High Total Odds</p>
+<div class="announce" id="announce"></div>
+<h1>Free</h1>
+<div class="grid">
+<div class="card" onclick="openCat('Daily Sure Tips')">📅 Daily Sure Tips<small>Today + Tomorrow</small></div>
+<div class="card" onclick="openCat('Football Tips')">⚽ Football Tips<small>Today + Tomorrow</small></div>
+<div class="card" onclick="openCat('Over-Under')">⚽ Over-Under<small>Today + Tomorrow</small></div>
+<div class="card" onclick="openCat('Single Tips')">🎫 Single Tips<small>Today + Tomorrow</small></div>
+<div class="card" onclick="openCat('Daily 20+ Odds')">📅 Daily 20+ Odds<small>Today + Tomorrow</small></div>
+<div class="card" onclick="openCat('Bonus-Surprise')">🎁 Bonus-Surprise<small>Today + Tomorrow</small></div>
+<div class="card" onclick="openCat('Basketball')">🏀 Basketball<small>Today + Tomorrow</small></div>
+<div class="card" onclick="openCat('Tennis')">🎾 Tennis<small>Today + Tomorrow</small></div>
+</div>
+<h2>VIP <span class="vipTag">BUY BEFORE YOU SEE GAMES + CODE</span></h2>
+<div class="grid">
+<div class="card" onclick="openCat('Correct Score VIP')">🎯 Correct Score VIP</div>
+<div class="card" onclick="openCat('HT-FT VIP')">⏱️ HT-FT VIP</div>
+<div class="card" onclick="openCat('Multi 50+ Odds VIP')">📅 Multi 50+ Odds VIP</div>
+<div class="card" onclick="openCat('Multi 10+ Odds VIP')">📅 Multi 10+ Odds VIP</div>
+<div class="card" onclick="openCat('Special VIP')">🏅 Special VIP</div>
+<div class="card" onclick="openCat('Fixed VIP')">🔀 Fixed VIP</div>
+<div class="card" onclick="openCat('Mixed VIP')">📊 Mixed VIP</div>
+<div class="card" onclick="openCat('Single VIP')">🎫 Single VIP</div>
+</div>
+<div class="payBox">
+<b style="font-size:22px">🔥 JOIN VIP - PAY PER VIEW</b><br><span style="font-size:13px;color:#666">MoMo: <b>Essah Edward - 0540867133</b> (MTN MoMo)</span>
+<div style="margin-top:12px">
+<div class="priceCard"><b>📅 DAILY VIP - 1 VIEW</b><div class="price">GHS 50</div><button class="btn" onclick="joinPlan('DAILY VIP - GHS 50 - 1 VIEW')">💬 Pay Daily - GHS 50</button></div>
+<div class="priceCard hot"><b>📅 WEEKLY VIP - 1 VIEW 🔥</b><div class="price">GHS 150</div><button class="btn btnGold" onclick="joinPlan('WEEKLY VIP - GHS 150 - 1 VIEW')">💬 Pay Weekly - GHS 150</button></div>
+<div class="priceCard"><b>📅 MONTHLY VIP - 1 VIEW</b><div class="price">GHS 300</div><button class="btn" onclick="joinPlan('MONTHLY VIP - GHS 300 - 1 VIEW')">💬 Pay Monthly - GHS 300</button></div>
+</div>
+</div>
+<div class="payBox" style="border:2px solid #00ff88">
+<b style="font-size:20px">📤 SEND PAYMENT PROOF</b><br>
+<span style="font-size:13px;color:#666">Pay first to <b>Essah Edward - 0540867133</b>, then upload proof. Admin go verify. If approved, you fit see VIP ticket + total odds + code once. Leave = Lock again.</span>
+<div style="margin-top:14px">
+<label>Your Full Name</label><input id="pName" placeholder="e.g Kwame Mensah">
+<label>Your MoMo Number</label><input id="pPhone" placeholder="e.g 0241234567">
+<label>Which Plan You Pay?</label>
+<select id="pPlan"><option value="DAILY VIP - GHS 50">DAILY VIP - GHS 50 - 1 VIEW</option><option value="WEEKLY VIP - GHS 150">WEEKLY VIP - GHS 150 - 1 VIEW</option><option value="MONTHLY VIP - GHS 300">MONTHLY VIP - GHS 300 - 1 VIEW</option></select>
+<label>MoMo Transaction ID</label><input id="pTrans" placeholder="e.g 12345678901">
+<label>Amount You Sent</label><input id="pAmount" placeholder="50 / 150 / 300">
+<label>📸 Upload MoMo Screenshot</label><input type="file" id="pShot" accept="image/*" onchange="previewShot(event)">
+<img id="shotPreview" style="width:100%;border-radius:10px;display:none;margin-top:8px">
+<button class="btn" onclick="submitProof()">📤 Submit Proof For 1 View</button>
+<button class="btn btnWhite" onclick="checkMyProof()">🔍 Check My Proof Status</button>
+<p id="proofStatus" style="font-size:13px;margin-top:10px;text-align:center;font-weight:800"></p>
+</div>
+</div>
+<div id="catView" class="modal">
+<header><div onclick="leaveVIP()" style="cursor:pointer;font-size:18px">← Back</div><div>🔓 <span id="vipMini">FREE</span></div></header>
+<h1 id="catTitle">Daily Sure Tips</h1>
+<div class="tabs"><div class="tab active" id="tabToday" onclick="showDay('today')">TODAY</div><div class="tab" id="tabTmr" onclick="showDay('tomorrow')">TOMORROW</div></div>
+<div id="todayGames" class="games active"></div><div id="tomorrowGames" class="games"></div>
+<p class="footer">BANKERS CODE is for analysis only. No outcome is guaranteed.<br>18+ | Play Responsibly.</p>
+</div>
+<a class="waFloat" href="https://wa.me/233540867133?text=Hello%20Essah%20Edward%2C%20I%20want%20to%20join%20BANKERS%20CODE%20VIP" target="_blank">💬 VIP WhatsApp</a>
+<script>
+const JSONBIN_MASTER_KEY = "$2a$10$TSnKFffQmoYaJLu1id3SHeY/3sOXgwwsnuOocwGecHw8uAu5NfTEq";
+const BIN_ID = "6b3596b627a63f3294e44c1d";
+let DATA={games:[],proofs:[],announcement:""};
+async function loadData(){
+  try{
+    let r=await fetch('https://api.jsonbin.io/v3/b/'+BIN_ID+'/latest',{headers:{'X-Master-Key':JSONBIN_MASTER_KEY,'X-Bin-Meta':'false'}});
+    let j=await r.json(); DATA=j.record||j; if(!DATA.games)DATA.games=[]; if(!DATA.proofs)DATA.proofs=[];
+    games=DATA.games;
+    if(DATA.announcement){document.getElementById('announce').innerText='📢 '+DATA.announcement;document.getElementById('announce').style.display='block';}
+    if(myProofKey){myProof=DATA.proofs.find(p=>p.myKey===myProofKey)||myProof; if(myProof&&myProof.status==='USED')sessionUnlocked=false;}
+    updateVIPUI(); render();
+  }catch(e){}
+}
+async function saveData(){
+  DATA.games=games;
+  let r=await fetch('https://api.jsonbin.io/v3/b/'+BIN_ID,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':JSONBIN_MASTER_KEY},body:JSON.stringify(DATA)});
+  return r.ok;
+}
+let games=[];let currentCat='Daily Sure Tips';
+let myProofKey=localStorage.getItem('bankers_my_proof')||"";let myProof=null;
+let sessionUnlocked=false;let sessionProofKey="";
+function isVIPCat(c){return c.includes('VIP')}
+function isUnlocked(){return sessionUnlocked&&myProof&&myProof.status==='APPROVED';}
+function updateVIPUI(){document.getElementById('vipMini').innerText=isUnlocked()?"VIP ✅ 1 VIEW":"FREE";}
+function openCat(cat){currentCat=cat;if(isVIPCat(cat)&&myProof&&myProof.status==='APPROVED'){sessionUnlocked=true;sessionProofKey=myProofKey;}document.getElementById('catTitle').innerText=cat;document.getElementById('catView').style.display='block';showDay('today');loadData();}
+function leaveVIP(){if(isVIPCat(currentCat)&&sessionUnlocked){if(confirm('If you leave now, VIP go LOCK again! Leave?'))lockAgain();return;}document.getElementById('catView').style.display='none';}
+async function lockAgain(){await loadData();let p=DATA.proofs.find(x=>x.myKey===sessionProofKey);if(p){p.status='USED';await saveData();}sessionUnlocked=false;myProof=null;myProofKey="";localStorage.removeItem('bankers_my_proof');document.getElementById('catView').style.display='none';updateVIPUI();render();alert('🔒 VIP LOCKED AGAIN!');}
+function showDay(day){document.getElementById('todayGames').classList.toggle('active',day==='today');document.getElementById('tomorrowGames').classList.toggle('active',day==='tomorrow');document.getElementById('tabToday').classList.toggle('active',day==='today');document.getElementById('tabTmr').classList.toggle('active',day==='tomorrow');render();}
+function calcTotal(gs){let t=1;gs.forEach(g=>{let o=parseFloat(g.odd);if(!isNaN(o))t*=o;});return t.toFixed(2);}
+function render(){
+ ['today','tomorrow'].forEach(day=>{
+  let list=games.filter(g=>g.cat===currentCat&&g.day===day);let html='';
+  if(isVIPCat(currentCat)&&!isUnlocked()){
+   html=`<div class="ticket"><div class="lockedBox"><div style="font-size:40px">🔒</div><b style="font-size:20px">VIP TICKET LOCKED</b><br><br>Games + Total Odds + Code dey hidden.<br>Pay MoMo to <b>Essah Edward - 0540867133</b><br>Daily 50 | Weekly 150 | Monthly 300<br><br><button class="btn btnGold" onclick="document.getElementById('catView').style.display='none';window.scrollTo(0,900)">📤 Pay + Upload Proof</button></div></div>`;
+  }else if(list.length===0){html='<div class="ticket"><div class="teams">No ticket yet for '+day+'</div><p>Admin go post am soon.</p></div>';}
+  else{
+   let groups={};list.forEach(g=>{let k=g.code||'NOCODE';if(!groups[k])groups[k]=[];groups[k].push(g);});
+   Object.keys(groups).forEach(code=>{let gs=groups[code];let total=calcTotal(gs);
+    html+=`<div class="ticket"><b style="font-size:18px">🎫 ${currentCat} — ${gs.length} Games Combined Ticket</b><p style="font-size:12px;color:#666">All ${gs.length} games combine - ONE code</p>`;
+    gs.forEach((g,i)=>{html+=`<div class="match"><div class="top"><span>${g.time} • ${g.league}</span><span>Game ${i+1}</span></div><div class="teams">${g.home} vs ${g.away}</div><div class="pick"><b>Pick:</b> ${g.pick}<br>${g.note||''}</div><div class="oddBox">📊 This Game Odds: ${g.odd}</div></div>`;});
+    html+=`<div class="totalBox">🔥 TOTAL COMBINED ODDS<br><b>${total}</b><br><span style="font-size:12px">${gs.map(g=>g.odd).join(' × ')} = ${total}</span></div>`;
+    html+=`<div class="codeBox"><span>CODE: ${code}</span><button onclick="copyCode('${code}')">COPY CODE</button></div></div>`;
+   });
+  }
+  document.getElementById(day+'Games').innerHTML=html;
+ });
+}
+function copyCode(c){navigator.clipboard.writeText(c);alert('Booking Code copied: '+c)}
+function joinPlan(plan){window.open('https://wa.me/233540867133?text='+encodeURIComponent('Hello Essah Edward, I want BANKERS CODE VIP. Plan: '+plan),'_blank')}
+let shotBase64="";
+function previewShot(e){let f=e.target.files[0];if(!f)return;if(f.size>800*1024){alert('Screenshot too big! Crop am small');return}let r=new FileReader();r.onload=ev=>{shotBase64=ev.target.result;document.getElementById('shotPreview').src=shotBase64;document.getElementById('shotPreview').style.display='block';};r.readAsDataURL(f);}
+async function submitProof(){
+ let name=document.getElementById('pName').value.trim(),phone=document.getElementById('pPhone').value.trim(),plan=document.getElementById('pPlan').value,trans=document.getElementById('pTrans').value.trim(),amt=document.getElementById('pAmount').value.trim();
+ if(!name||!phone||!trans||!amt||!shotBase64){alert('Fill EVERYTHING + Upload Screenshot!');return}
+ let need=plan.includes('150')?'150':plan.includes('300')?'300':'50';if(amt!=need){alert('Amount no match!');return}
+ await loadData();if(DATA.proofs.find(p=>p.transId===trans)){alert('❌ Transaction ID don already use!');return}
+ let key='p'+Date.now();let proof={myKey:key,name,phone,plan,transId:trans,amount:amt,screenshot:shotBase64,status:'PENDING',date:new Date().toLocaleString()};
+ DATA.proofs.push(proof);if(await saveData()){myProofKey=key;myProof=proof;localStorage.setItem('bankers_my_proof',key);document.getElementById('proofStatus').innerText='✅ Proof Sent! Waiting for Admin.';alert('✅ Proof Submitted!');}
+}
+async function checkMyProof(){if(!myProofKey){alert('You never submit proof yet');return}await loadData();let p=DATA.proofs.find(x=>x.myKey===myProofKey);if(!p)return;myProof=p;document.getElementById('proofStatus').innerText=p.status==='PENDING'?'⏳ PENDING':p.status==='APPROVED'?'✅ APPROVED! Click VIP ticket to see games + code once.':p.status==='REJECTED'?'❌ REJECTED':'🔒 USED - Pay again.';updateVIPUI();render();}
+loadData();setInterval(loadData,15000);
+</script>
+</body>
+</html>
