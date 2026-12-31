@@ -43,7 +43,7 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;ma
 </style>
 </head>
 <body>
-<header><div class="logo">BANKERS<span>CODE</span></div><div style="font-size:12px;background:#00ff88;color:#000;padding:6px 10px;border-radius:20px;font-weight:800">● LIVE</div></header>
+<header><div class="logo">BANKERS<span>AI</span></div><div style="font-size:12px;background:#00ff88;color:#000;padding:6px 10px;border-radius:20px;font-weight:800">● LIVE</div></header>
 <p class="sub">Daily Prediction • Today & Tomorrow • Combined Ticket - One Code - High Total Odds</p>
 <div class="announce" id="announce"></div>
 <h1>Free</h1>
@@ -98,9 +98,9 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;ma
 <h1 id="catTitle">Daily Sure Tips</h1>
 <div class="tabs"><div class="tab active" id="tabToday" onclick="showDay('today')">TODAY</div><div class="tab" id="tabTmr" onclick="showDay('tomorrow')">TOMORROW</div></div>
 <div id="todayGames" class="games active"></div><div id="tomorrowGames" class="games"></div>
-<p class="footer">BANKERS CODE is for analysis only. No outcome is guaranteed.<br>18+ | Play Responsibly.</p>
+<p class="footer">BANKERS AI is for analysis only. No outcome is guaranteed.<br>18+ | Play Responsibly.</p>
 </div>
-<a class="waFloat" href="https://wa.me/233540867133?text=Hello%20Essah%20Edward%2C%20I%20want%20to%20join%20BANKERS%20CODE%20VIP" target="_blank">💬 VIP WhatsApp</a>
+<a class="waFloat" href="https://wa.me/233540867133?text=Hello%20Essah%20Edward%2C%20I%20want%20to%20join%20BANKERS%20AI%20VIP" target="_blank">💬 VIP WhatsApp</a>
 <script>
 const JSONBIN_MASTER_KEY = "$2a$10$TSnKFffQmoYaJLu1id3SHeY/3sOXgwwsnuOocwGecHw8uAu5NfTEq";
 const BIN_ID = "6b3596b627a63f3294e44c1d";
@@ -150,7 +150,7 @@ function render(){
  });
 }
 function copyCode(c){navigator.clipboard.writeText(c);alert('Booking Code copied: '+c)}
-function joinPlan(plan){window.open('https://wa.me/233540867133?text='+encodeURIComponent('Hello Essah Edward, I want BANKERS CODE VIP. Plan: '+plan),'_blank')}
+function joinPlan(plan){window.open('https://wa.me/233540867133?text='+encodeURIComponent('Hello Essah Edward, I want BANKERS AI VIP. Plan: '+plan),'_blank')}
 let shotBase64="";
 function previewShot(e){let f=e.target.files[0];if(!f)return;if(f.size>800*1024){alert('Screenshot too big! Crop am small');return}let r=new FileReader();r.onload=ev=>{shotBase64=ev.target.result;document.getElementById('shotPreview').src=shotBase64;document.getElementById('shotPreview').style.display='block';};r.readAsDataURL(f);}
 async function submitProof(){
