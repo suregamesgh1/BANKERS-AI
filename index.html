@@ -40,6 +40,8 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;ma
 .price{font-size:30px;font-weight:900}
 .waFloat{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:30px;font-weight:900;text-decoration:none;z-index:100}
 .announce{margin:0 16px;background:#1e0047;padding:10px;border-radius:10px;font-size:13px;display:none}
+.flashBtn{display:inline-block;background:#111;color:#00ff88;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:900;text-decoration:none;margin-top:8px}
+.postedBadge{background:#1e0047;border:1px solid #00ff88;color:#00ff88;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:900;display:inline-block;margin:6px 0}
 </style>
 </head>
 <body>
@@ -104,11 +106,16 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;ma
 <script>
 const JSONBIN_MASTER_KEY = "$2a$10$TSnKFffQmoYaJLu1id3SHeY/3sOXgwwsnuOocwGecHw8uAu5NfTEq";
 const BIN_ID = "6b3596b627a63f3294e44c1d";
-let DATA={games:[],proofs:[],announcement:""};
+let DATA={games:[],proofs:[],announcement:"",history:[],records:[]};
+function cleanTeam(t){return (t||'').trim().replace(/\s+/g,' ');}
+function flashLink(cat,home,away){let h=cleanTeam(home),a=cleanTeam(away);let q=h+' '+a;let sport='football';if(cat&&cat.toLowerCase().includes('basketball'))sport='basketball';else if(cat&&cat.toLowerCase().includes('tennis'))sport='tennis';return 'https://www.flashscore.com/search/?q='+encodeURIComponent(q)+'&sport='+sport;}
+function flashBtnHTML(home,away,cat){let h=cleanTeam(home),a=cleanTeam(away);return '<br><a class="flashBtn" href="'+flashLink(cat,h,a)+'" target="_blank" rel="noopener">🔍 View Score on Flashscore: '+h+' vs '+a+' →</a>';}
+function formatGameDate(iso){if(!iso)return '';if(iso.includes('.'))return iso;let p=iso.split('-');if(p.length!==3)return iso;return p[2]+'.'+p[1]+'.'+p[0];}
+function getTicketDateISO(day){let d=new Date();if(day==='tomorrow')d.setDate(d.getDate()+1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 async function loadData(){
   try{
     let r=await fetch('https://api.jsonbin.io/v3/b/'+BIN_ID+'/latest',{headers:{'X-Master-Key':JSONBIN_MASTER_KEY,'X-Bin-Meta':'false'}});
-    let j=await r.json(); DATA=j.record||j; if(!DATA.games)DATA.games=[]; if(!DATA.proofs)DATA.proofs=[];
+    let j=await r.json(); DATA=j.record||j; if(!DATA.games)DATA.games=[]; if(!DATA.proofs)DATA.proofs=[]; if(!DATA.history)DATA.history=[]; if(!DATA.records)DATA.records=[];
     games=DATA.games;
     if(DATA.announcement){document.getElementById('announce').innerText='📢 '+DATA.announcement;document.getElementById('announce').style.display='block';}
     if(myProofKey){myProof=DATA.proofs.find(p=>p.myKey===myProofKey)||myProof; if(myProof&&myProof.status==='USED')sessionUnlocked=false;}
@@ -140,8 +147,10 @@ function render(){
   else{
    let groups={};list.forEach(g=>{let k=g.code||'NOCODE';if(!groups[k])groups[k]=[];groups[k].push(g);});
    Object.keys(groups).forEach(code=>{let gs=groups[code];let total=calcTotal(gs);
-    html+=`<div class="ticket"><b style="font-size:18px">🎫 ${currentCat} — ${gs.length} Games Combined Ticket</b><p style="font-size:12px;color:#666">All ${gs.length} games combine - ONE code</p>`;
-    gs.forEach((g,i)=>{html+=`<div class="match"><div class="top"><span>${g.time} • ${g.league}</span><span>Game ${i+1}</span></div><div class="teams">${g.home} vs ${g.away}</div><div class="pick"><b>Pick:</b> ${g.pick}<br>${g.note||''}</div><div class="oddBox">📊 This Game Odds: ${g.odd}</div></div>`;});
+    let gameDate=gs[0].gameDate||formatGameDate(gs[0].gameDateISO||getTicketDateISO(day));
+    let posted=gs[0].posted||'';
+    html+=`<div class="ticket"><b style="font-size:18px">🎫 ${currentCat} — ${gs.length} Games Combined Ticket</b><p style="font-size:12px;color:#666">All ${gs.length} games combine - ONE code</p><span class="postedBadge">📅 Game Date: ${gameDate}</span><br>${posted?`<span class="postedBadge">🕐 Posted: ${posted}</span><br>`:''}`;
+    gs.forEach((g,i)=>{html+=`<div class="match"><div class="top"><span>${g.time} • ${g.league}</span><span>Game ${i+1}</span></div><div class="teams">${g.home} vs ${g.away}</div><div class="pick"><b>Pick:</b> ${g.pick}<br>${g.note||''}</div><div class="oddBox">📊 This Game Odds: ${g.odd}</div>${flashBtnHTML(g.home,g.away,g.cat)}</div>`;});
     html+=`<div class="totalBox">🔥 TOTAL COMBINED ODDS<br><b>${total}</b><br><span style="font-size:12px">${gs.map(g=>g.odd).join(' × ')} = ${total}</span></div>`;
     html+=`<div class="codeBox"><span>CODE: ${code}</span><button onclick="copyCode('${code}')">COPY CODE</button></div></div>`;
    });
